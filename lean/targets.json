@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-102426-8592-UnboundedRelativeDimensionWithBoundedBooleanDimension",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a family of finite posets $(P_n)_{n\\ge 1}$ and a constant $c$ such that\n$$\n\\operatorname{bdim}(P_n)<c\\quad\\text{for every } n\\ge 1,\n\\qquad\n\\lim_{n\\to\\infty}\\operatorname{rdim}(P_n)=+\\infty?\n$$\n\nEquivalently, is there a positive integer $c$ such that, for every nonnegative integer $k$, there is a nonempty finite poset $P$ satisfying\n$$\n\\operatorname{bdim}(P)<c,\\qquad \\operatorname{rdim}(P)>k?\n$$\nThe Lean target states this affirmative existence assertion.",
+          "title": "Unbounded relative dimension with bounded Boolean dimension",
+          "value": "Determines whether a uniform upper bound on Boolean dimension can coexist with arbitrarily large relative dimension in finite posets. This is the affirmative existence statement of the authors' fifth question."
+        },
+        "zh": {
+          "statement": "是否存在一族有限偏序集 $(P_n)_{n\\ge 1}$ 及一个常数 $c$，使得\n$$\n\\operatorname{bdim}(P_n)<c\\quad\\text{对所有 } n\\ge 1,\n\\qquad\n\\lim_{n\\to\\infty}\\operatorname{rdim}(P_n)=+\\infty?\n$$\n\n等价地，是否存在一个正整数 $c$，使得对每个非负整数 $k$，都存在一个非空有限偏序集 $P$ 满足\n$$\n\\operatorname{bdim}(P)<c,\\qquad \\operatorname{rdim}(P)>k?\n$$\nLean 目标陈述这一存在性的肯定命题。",
+          "title": "布尔维数有界而相对维数无界的偏序集族",
+          "value": "判定有限偏序集的布尔维数能否统一有界而相对维数任意大，对应原作者第五问的肯定存在性命题。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dominik Dürrschnabel",
+          "Jędrzej Hodor",
+          "Piotr Micek",
+          "Gerd Stumme",
+          "William T. Trotter"
+        ],
+        "locator": "Relative Dimension of Posets, Section Four, Question Five, page nine. Basic definitions in Section One, subsections One, Three and Four, pages one and two.",
+        "path": "README.md",
+        "prior_credit": "Dominik Dürrschnabel, Jędrzej Hodor, Piotr Micek, Gerd Stumme and William T. Trotter posed this question in the cited preprint. The paper credits Jaroslav Nešetřil and Pavel Pudlák with introducing Boolean dimension, and cites William T. Trotter and Bartosz Walczak for background on Boolean and local dimension.",
+        "revision": "5c56c88a4147aefbf3997109f3a7a42d188b1c2e",
+        "sha256": "fc0253149aa62891346551f02d0bc5f9a95a759c4da844992b8112e71c1d6a5b"
+      },
+      "state": "preparing",
+      "target_digest": "cc2b25bf670ddacd940d8505155f99f9f3ca6825255cca66d8474c594459cb57"
+    }
+  }
 }
