@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Threshold zero is included. The zero and one values for the Boolean bound cannot pass the positive realizer and strict size conditions, and a sufficiently large natural bound is permitted.",
+      "clause": "family-and-thresholds",
+      "conclusion": "A divergent family supplies a witness at each threshold. Conversely, choosing a witness above each positive integer gives a divergent family under the same uniform bound.",
+      "definitions": "The displayed limit means that every threshold is eventually exceeded. A natural strict bound may replace the source constant by increasing it.",
+      "dependencies": "The sequence reformulation uses choice of a poset for each positive integer. It uses the source definitions and no claimed solution to the original question.",
+      "hypotheses": "The family consists of finite posets, and every member chosen to exceed a nonnegative threshold is necessarily nonempty.",
+      "nonvacuity": "The quantifier order requires actual poset witnesses for arbitrarily large thresholds with a common bound. An unrelated family with unbounded relative dimension alone does not fulfill the Boolean condition.",
+      "quantifiers": "One natural bound is chosen before all natural thresholds. The poset and its realizers can depend on the threshold while the Boolean bound remains fixed.",
+      "scope_and_credit": "The family formulation is the fifth question on page nine, posed by the five preprint authors. The threshold formulation is a formal restatement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty case cannot exceed a nonnegative threshold. A singleton is a legitimate finite poset and has an irreflexive relation with no strict pairs.",
+      "clause": "finite-poset-and-strict-order",
+      "conclusion": "The relation used by both realizers is the strict order of the same witness poset. No additional structure is imposed on the witness.",
+      "definitions": "Adjoining equality to this strict relation gives a reflexive, antisymmetric, transitive order. Conversely the strict part of such an order satisfies the two displayed axioms.",
+      "dependencies": "The representation uses finite types and ordinary finite relabelling. The order conditions appear explicitly in the target.",
+      "hypotheses": "Every finite nonempty ground set can be relabelled by the finite type of its cardinality. The relation carries no graph or diagram restriction.",
+      "nonvacuity": "Irreflexivity and transitivity admit genuine finite posets. Two-way strict comparison is impossible by transitivity and irreflexivity.",
+      "quantifiers": "For each threshold the target chooses a positive size and a binary relation on its finite type. Irreflexivity and transitivity range over all elements.",
+      "scope_and_credit": "Finiteness and the partial order axioms come from Section One, subsection One. The strict relation is a representation choice for this registration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Diagonal pairs are excluded from decoding. If zero orders are allowed by convention, pad to one arbitrary order and let the decoder ignore its bit. Enlarging the common bound absorbs this change.",
+      "clause": "boolean-realizer-and-bound",
+      "conclusion": "Such a realizer exhibits Boolean dimension below the bound. A realizer of minimum positive size supplies the reverse implication.",
+      "definitions": "An arbitrary total order is equivalent to its permutation of ranks. The Boolean vector consists of its strict pair comparisons, and the decoder returns truth precisely for strict poset comparison.",
+      "dependencies": "The source uses Boolean dimension in its standard sense in the introduction and Question Five and credits reference Eleven. The paper cites reference Twelve for related Boolean and local dimension background.",
+      "hypotheses": "Each comparison order covers the entire ground set and can disagree with the poset. The size is positive and lies strictly below the uniformly chosen bound.",
+      "nonvacuity": "Finite posets admit Boolean realizers by taking ordinary realizers and decoding the conjunction of their comparisons. The uniform size restriction remains substantive.",
+      "quantifiers": "The realizer size, rank permutations, and decoder are chosen once per witness poset. The same decoder must work for every ordered pair of distinct elements.",
+      "scope_and_credit": "The Boolean dimension concept is credited to Jaroslav Nešetřil and Pavel Pudlák. The two background citations are not prior solutions to Question Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a nonempty witness, zero indices or only empty domains cannot meet coverage. Superfluous empty domains contribute zero cost.",
+      "clause": "local-realizer-pair-coverage",
+      "conclusion": "Every pair is covered, including a repeated vertex. Separate appearances of the two vertices do not qualify as joint coverage.",
+      "definitions": "Family members have finite domains inside the witness poset. The Lean condition requires joint membership in a single domain.",
+      "dependencies": "Coverage uses natural indices and membership in finite subsets. It corresponds directly to Section One, subsection Three, page two.",
+      "hypotheses": "This is a defining premise for local realizers and is conjoined in effect with the order condition before the cost conclusion applies.",
+      "nonvacuity": "Domains consisting of all singletons and all two-element sets can cover every pair, and appropriate orders on these domains give a local realizer.",
+      "quantifiers": "For each indexed family considered by the cost condition and for every ordered pair of elements, some index must have both elements in its domain.",
+      "scope_and_credit": "The pair-coverage requirement follows the paper’s definition of local realizer and does not add an independent graph condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For equal elements the strict comparison and the universal strict rank condition are both false because at least one domain contains that element. The reflexive version holds on each side.",
+      "clause": "local-realizer-order",
+      "conclusion": "For an incomparable ordered pair a containing order must reverse that orientation. Applying the condition to the swapped pair supplies the other orientation.",
+      "definitions": "A rank permutation restricted to its domain induces a total order. Any order on a subset extends to a whole-set total order by inserting the unused vertices.",
+      "dependencies": "The biconditional is the strict encoding of the reflexive intersection rule of Section One, subsection Three. Finite rank relabelling preserves the orders.",
+      "hypotheses": "The family must also cover every pair. Comparability in the poset forces each applicable order to extend it. Orders need only respect comparisons on their own domains.",
+      "nonvacuity": "Two permitted orders on each incomparable two-element domain and one permitted order on each comparable two-element domain, with singletons, satisfy the stated comparison condition.",
+      "quantifiers": "For each candidate family and each ordered pair, every index containing both elements must rank them in the required direction exactly when they are strictly comparable in that direction.",
+      "scope_and_credit": "This condition concerns local realizers used to define relative dimension. Boolean realizers in the same target use arbitrary whole-set orders and a separate decoding rule.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty branch of the source definition is excluded by the nonnegative threshold. The natural-number comparison is exact for a rational relative frequency and involves no rounding.",
+      "clause": "relative-dimension-cost",
+      "conclusion": "Having the minimum relative frequency strictly exceed the threshold is equivalent to the displayed strict inequality for every local realizer. Multiplication by the positive size preserves its direction.",
+      "definitions": "Relative frequency is total domain cardinality divided by the ground-set cardinality. Relative dimension is the least such relative frequency.",
+      "dependencies": "Section One, subsection Four supplies the average and its minimum. The target uses only finite cardinality, summation, and multiplication for this part of the definition.",
+      "hypotheses": "The denominator is positive. An indexed family can repeat a partial order, but deleting identical domain and order entries preserves both realizing premises and never raises cost.",
+      "nonvacuity": "There is at least one finite local realizer. Nonnegative integral costs attain a minimum, so the universal test has the required strict effect even after deleting repetitions.",
+      "quantifiers": "For every natural threshold the cost condition ranges over every finite indexed family of domains and rank orders that meets both local-realizer premises.",
+      "scope_and_credit": "The cost is the average occurrence measure in the paper. Maximum occurrence measures local dimension and does not furnish the required lower bound on relative dimension.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "15f48d540be9db5b53ec509db6dd75aae28169ffe2b5909dcc0371cee97c122a",
+  "repository": "lean4human/L4H-20261211-102426-8592-UnboundedRelativeDimensionWithBoundedBooleanDimension",
+  "reviewer_operation": "site-review-bmt6fWOUnWIuem_kjtvreiwVGxwcp7uWoe53qeOeqTU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audit covers the complete affirmative proposition corresponding to Question Five in Section Four, page nine of the fixed preprint. It accounts for the common strict Boolean dimension bound, the divergent relative dimension requirement and its threshold reformulation, the finite poset domain, both realizer definitions, and the exact normalized cost comparison. The fourth question and the source results on particular families supply related context. None changes the quantifiers, direction, or original credit of the fifth question.",
+  "source_digest": "fc0253149aa62891346551f02d0bc5f9a95a759c4da844992b8112e71c1d6a5b",
+  "target_id": "proposition"
+}

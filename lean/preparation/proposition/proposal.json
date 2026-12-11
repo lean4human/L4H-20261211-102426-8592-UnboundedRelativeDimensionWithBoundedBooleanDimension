@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a family of finite posets $(P_n)_{n\\ge 1}$ and a constant $c$ such that\n$$\n\\operatorname{bdim}(P_n)<c\\quad\\text{for every } n\\ge 1,\n\\qquad\n\\lim_{n\\to\\infty}\\operatorname{rdim}(P_n)=+\\infty?\n$$\n\nEquivalently, is there a positive integer $c$ such that, for every nonnegative integer $k$, there is a nonempty finite poset $P$ satisfying\n$$\n\\operatorname{bdim}(P)<c,\\qquad \\operatorname{rdim}(P)>k?\n$$\nThe Lean target states this affirmative existence assertion.",
+      "id": "family-and-thresholds",
+      "lean_fragment": "  ∃ c : ℕ, ∀ k : ℕ,\n    ∃ m : ℕ, 0 < m ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All posets are finite, as in the source. Write $x<_P y$ for strict comparison in $P$, meaning $x\\le_P y$ and $x\\ne y$.",
+      "id": "finite-poset-and-strict-order",
+      "lean_fragment": "    ∃ m : ℕ, 0 < m ∧\n      ∃ p : Fin m → Fin m → Prop,\n        (∀ x, ¬ p x x) ∧\n        (∀ x y z, p x y → p y z → p x z) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "**Boolean dimension.** A Boolean realizer of $P$ of size $d$ consists of linear orders $L_1,\\ldots,L_d$ on its entire ground set and a single Boolean function $\\tau:\\{0,1\\}^d\\to\\{0,1\\}$. These orders are arbitrary total orders and may disagree with the partial order. For every ordered pair of distinct elements $x,y\\in P$, they satisfy\n$$\nx<_P y\n\\quad\\Longleftrightarrow\\quad\n\\tau\\bigl((\\mathbf{1}_{x<_{L_i}y})_{i=1}^d\\bigr)=1.\n$$\nHere the indicator is one exactly when the indicated comparison holds. The Boolean dimension $\\operatorname{bdim}(P)$ is the least size of such a realizer.",
+      "id": "boolean-realizer-and-bound",
+      "lean_fragment": "        (∃ d : ℕ, 0 < d ∧ d < c ∧\n          ∃ ranks : Fin d → Equiv.Perm (Fin m),\n            ∃ decode : (Fin d → Bool) → Bool,\n              ∀ x y, x ≠ y →\n                (p x y ↔ decode (fun i => decide (ranks i x < ranks i y)) = true)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "**Relative dimension.** A partial linear extension $M_i$ is a linear extension of the subposet induced by a subset $S_i\\subseteq P$. A finite family $\\mathcal M=\\{M_1,\\ldots,M_t\\}$ is a local realizer if for every $x,y\\in P$ there is some $i$ with $x,y\\in S_i$, including when $x=y$, and",
+      "id": "local-realizer-pair-coverage",
+      "lean_fragment": "        (∀ t : ℕ, ∀ domains : Fin t → Finset (Fin m),\n          ∀ ranks : Fin t → Equiv.Perm (Fin m),\n            (∀ x y, ∃ i, x ∈ domains i ∧ y ∈ domains i) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "**Relative dimension.** A partial linear extension $M_i$ is a linear extension of the subposet induced by a subset $S_i\\subseteq P$. A finite family $\\mathcal M=\\{M_1,\\ldots,M_t\\}$ is a local realizer if for every $x,y\\in P$ there is some $i$ with $x,y\\in S_i$, including when $x=y$, and\n$$\nx\\le_P y\n\\quad\\Longleftrightarrow\\quad\n\\forall i\\in\\{1,\\ldots,t\\},\\ \n(x,y\\in S_i\\ \\Longrightarrow\\ x\\le_{M_i}y).\n$$\nThus every incomparable pair occurs in both possible orders, and every partial linear extension respects the comparisons on its domain. The relative dimension is zero for the empty poset. For nonempty $P$ it is the minimum relative frequency over all local realizers:",
+      "id": "local-realizer-order",
+      "lean_fragment": "          ∀ ranks : Fin t → Equiv.Perm (Fin m),\n            (∀ x y, ∃ i, x ∈ domains i ∧ y ∈ domains i) →\n            (∀ x y, p x y ↔\n              ∀ i, x ∈ domains i → y ∈ domains i → ranks i x < ranks i y) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Thus every incomparable pair occurs in both possible orders, and every partial linear extension respects the comparisons on its domain. The relative dimension is zero for the empty poset. For nonempty $P$ it is the minimum relative frequency over all local realizers:\n$$\n\\operatorname{rdim}(P)=\n\\min_{\\mathcal M\\text{ a local realizer of }P}\n\\frac{\\sum_{i=1}^t |S_i|}{|P|}.\n$$\nConsequently $\\operatorname{rdim}(P)>k$ for nonempty $P$ is equivalent to the strict cost inequality $\\sum_{i=1}^t |S_i|>k|P|$ for every local realizer.",
+      "id": "relative-dimension-cost",
+      "lean_fragment": "        (∀ t : ℕ, ∀ domains : Fin t → Finset (Fin m),\n          ∀ ranks : Fin t → Equiv.Perm (Fin m),\n            (∀ x y, ∃ i, x ∈ domains i ∧ y ∈ domains i) →\n            (∀ x y, p x y ↔\n              ∀ i, x ∈ domains i → y ∈ domains i → ranks i x < ranks i y) →\n            k * m < Finset.univ.sum (fun i : Fin t => (domains i).card))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5c56c88a4147aefbf3997109f3a7a42d188b1c2e",
+  "reading": {
+    "en": {
+      "contribution": "The formal proposition expresses the authors’ existence question through a finite poset witness for each natural threshold, with the same Boolean dimension bound for every witness. It encodes relative dimension using the total size of the domains in each local realizer.",
+      "credit": "Dominik Dürrschnabel, Jędrzej Hodor, Piotr Micek, Gerd Stumme, and William T. Trotter posed the question. The paper credits Jaroslav Nešetřil and Pavel Pudlák for Boolean dimension and cites William T. Trotter and Bartosz Walczak for background on Boolean and local dimension.",
+      "motivation": "Relative dimension measures the average number of times an element appears in a local realizer. The question asks whether this average can grow without bound while Boolean dimension remains below a single bound.",
+      "statement": "Does there exist a family of finite posets $(P_n)_{n\\ge 1}$ and a constant $c$ such that\n$$\n\\operatorname{bdim}(P_n)<c\\quad\\text{for every } n\\ge 1,\n\\qquad\n\\lim_{n\\to\\infty}\\operatorname{rdim}(P_n)=+\\infty?\n$$\n\nEquivalently, is there a positive integer $c$ such that, for every nonnegative integer $k$, there is a nonempty finite poset $P$ satisfying\n$$\n\\operatorname{bdim}(P)<c,\\qquad \\operatorname{rdim}(P)>k?\n$$\nThe Lean target states this affirmative existence assertion.",
+      "title": "Unbounded relative dimension with bounded Boolean dimension"
+    },
+    "zh": {
+      "contribution": "形式命题用每个自然数阈值对应的有限偏序集表达原作者的存在性提问。所有见证共用一个布尔维数上界，局部实现族的总代价由各个定义域的大小相加得到。",
+      "credit": "Dominik Dürrschnabel、Jędrzej Hodor、Piotr Micek、Gerd Stumme 和 William T. Trotter 提出此问。原文将布尔维数归功于 Jaroslav Nešetřil 和 Pavel Pudlák，并引用 William T. Trotter 和 Bartosz Walczak 关于布尔维数与局部维数的研究。",
+      "motivation": "相对维数衡量局部实现族中元素出现次数的最小平均值。原题询问，在同一个布尔维数上界下，这一平均值能否任意大。",
+      "statement": "是否存在一族有限偏序集 $(P_n)_{n\\ge 1}$ 及一个常数 $c$，使得\n$$\n\\operatorname{bdim}(P_n)<c\\quad\\text{对所有 } n\\ge 1,\n\\qquad\n\\lim_{n\\to\\infty}\\operatorname{rdim}(P_n)=+\\infty?\n$$\n\n等价地，是否存在一个正整数 $c$，使得对每个非负整数 $k$，都存在一个非空有限偏序集 $P$ 满足\n$$\n\\operatorname{bdim}(P)<c,\\qquad \\operatorname{rdim}(P)>k?\n$$\nLean 目标陈述这一存在性的肯定命题。",
+      "title": "布尔维数有界而相对维数无界的偏序集族"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-102426-8592-UnboundedRelativeDimensionWithBoundedBooleanDimension",
+  "review_scope": {
+    "boundary_cases": "Zero is admitted as a threshold. Empty posets have relative dimension zero and cannot exceed any admitted threshold. Pair coverage includes diagonal pairs, so a family of length zero cannot realize a nonempty poset. A zero Boolean realizer convention can be absorbed by enlarging the single uniform bound and padding to one order.",
+    "correspondence": {
+      "conclusion": "For every natural threshold, some such poset has relative dimension strictly above that threshold. A sequence chosen one witness per positive integer has relative dimension tending to infinity.",
+      "correspondence": "Strict poset comparisons are encoded by an irreflexive transitive relation, and permutations supply finite total orders. Pair coverage and the intersection condition identify local realizers. Multiplying the relative frequency inequality by the positive ground-set size yields the natural-number cost test.",
+      "definitions": "Section One specifies finite posets, local realizers with coverage of every pair, and the minimum average occurrence count. Boolean dimension uses whole-ground-set linear orders and a common Boolean decoder on distinct ordered pairs.",
+      "hypotheses": "The ground set of each witness is finite and nonempty. A single strict upper bound for Boolean dimension applies to every threshold. The statement imposes no height, planarity, connectedness, or block hypothesis.",
+      "reviewer": "site-review-bmt6fWOUnWIuem_kjtvreiwVGxwcp7uWoe53qeOeqTU",
+      "scope": "The affirmative proposition is precisely the fifth question. The fourth question concerns relative dimensions of blocks and has a separate original statement. The target credits the five preprint authors and asserts neither an answer nor a prior Lean proof.",
+      "source_statement": "Section Four, Question Five, page nine of Relative Dimension of Posets asks for a family of finite posets with uniformly bounded Boolean dimension and relative dimension tending to infinity."
+    },
+    "dependencies": "The target imports Mathlib for natural numbers, finite types, finite subsets and sums, permutations, and decidable finite comparisons. Its statement uses no problem-specific upstream declaration. Source correspondence rests on the fixed paper and the cited standard Boolean dimension terminology.",
+    "domains": "Natural numbers index bounds, thresholds, and family sizes. A positive natural ground-set size indexes a finite type. Each local domain is a subset of that type, and whole-set permutations restrict to total orders on those domains.",
+    "nonvacuity": "Every finite nonempty poset admits a local realizer: take the necessary one- and two-element induced extensions with both orders on incomparable pairs. A finite set of domain and order types has an attained minimum cost after repetitions are removed.",
+    "preparer": "site-publication-5c56c88a4147aefbf3997109f3a7a42d188b1c2e",
+    "reviewer": "site-review-bmt6fWOUnWIuem_kjtvreiwVGxwcp7uWoe53qeOeqTU",
+    "source_sha256": "fc0253149aa62891346551f02d0bc5f9a95a759c4da844992b8112e71c1d6a5b",
+    "target_digest": "cc2b25bf670ddacd940d8505155f99f9f3ca6825255cca66d8474c594459cb57"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dominik Dürrschnabel",
+      "Jędrzej Hodor",
+      "Piotr Micek",
+      "Gerd Stumme",
+      "William T. Trotter"
+    ],
+    "locator": "Relative Dimension of Posets, Section Four, Question Five, page nine. Basic definitions in Section One, subsections One, Three and Four, pages one and two.",
+    "path": "README.md",
+    "prior_credit": "Dominik Dürrschnabel, Jędrzej Hodor, Piotr Micek, Gerd Stumme and William T. Trotter posed this question in the cited preprint. The paper credits Jaroslav Nešetřil and Pavel Pudlák with introducing Boolean dimension, and cites William T. Trotter and Bartosz Walczak for background on Boolean and local dimension.",
+    "revision": "5c56c88a4147aefbf3997109f3a7a42d188b1c2e",
+    "sha256": "fc0253149aa62891346551f02d0bc5f9a95a759c4da844992b8112e71c1d6a5b"
+  },
+  "source_digest": "fc0253149aa62891346551f02d0bc5f9a95a759c4da844992b8112e71c1d6a5b",
+  "sources": {
+    "README.md": {
+      "sha256": "fc0253149aa62891346551f02d0bc5f9a95a759c4da844992b8112e71c1d6a5b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ c : ℕ, ∀ k : ℕ,\n    ∃ m : ℕ, 0 < m ∧\n      ∃ p : Fin m → Fin m → Prop,\n        (∀ x, ¬ p x x) ∧\n        (∀ x y z, p x y → p y z → p x z) ∧\n        (∃ d : ℕ, 0 < d ∧ d < c ∧\n          ∃ ranks : Fin d → Equiv.Perm (Fin m),\n            ∃ decode : (Fin d → Bool) → Bool,\n              ∀ x y, x ≠ y →\n                (p x y ↔ decode (fun i => decide (ranks i x < ranks i y)) = true)) ∧\n        (∀ t : ℕ, ∀ domains : Fin t → Finset (Fin m),\n          ∀ ranks : Fin t → Equiv.Perm (Fin m),\n            (∀ x y, ∃ i, x ∈ domains i ∧ y ∈ domains i) →\n            (∀ x y, p x y ↔\n              ∀ i, x ∈ domains i → y ∈ domains i → ranks i x < ranks i y) →\n            k * m < Finset.univ.sum (fun i : Fin t => (domains i).card))\n",
+    "state": "preparing",
+    "target_digest": "cc2b25bf670ddacd940d8505155f99f9f3ca6825255cca66d8474c594459cb57"
+  },
+  "target_id": "proposition"
+}
