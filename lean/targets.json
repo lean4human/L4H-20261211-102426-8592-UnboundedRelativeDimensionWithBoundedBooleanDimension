@@ -24,6 +24,30 @@
           "value": "判定有限偏序集的布尔维数能否统一有界而相对维数任意大，对应原作者第五问的肯定存在性命题。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero is admitted as a threshold. Empty posets have relative dimension zero and cannot exceed any admitted threshold. Pair coverage includes diagonal pairs, so a family of length zero cannot realize a nonempty poset. A zero Boolean realizer convention can be absorbed by enlarging the single uniform bound and padding to one order.",
+        "correspondence": {
+          "conclusion": "For every natural threshold, some such poset has relative dimension strictly above that threshold. A sequence chosen one witness per positive integer has relative dimension tending to infinity.",
+          "correspondence": "Strict poset comparisons are encoded by an irreflexive transitive relation, and permutations supply finite total orders. Pair coverage and the intersection condition identify local realizers. Multiplying the relative frequency inequality by the positive ground-set size yields the natural-number cost test.",
+          "definitions": "Section One specifies finite posets, local realizers with coverage of every pair, and the minimum average occurrence count. Boolean dimension uses whole-ground-set linear orders and a common Boolean decoder on distinct ordered pairs.",
+          "hypotheses": "The ground set of each witness is finite and nonempty. A single strict upper bound for Boolean dimension applies to every threshold. The statement imposes no height, planarity, connectedness, or block hypothesis.",
+          "reviewer": "site-review-bmt6fWOUnWIuem_kjtvreiwVGxwcp7uWoe53qeOeqTU",
+          "scope": "The affirmative proposition is precisely the fifth question. The fourth question concerns relative dimensions of blocks and has a separate original statement. The target credits the five preprint authors and asserts neither an answer nor a prior Lean proof.",
+          "source_statement": "Section Four, Question Five, page nine of Relative Dimension of Posets asks for a family of finite posets with uniformly bounded Boolean dimension and relative dimension tending to infinity."
+        },
+        "dependencies": "The target imports Mathlib for natural numbers, finite types, finite subsets and sums, permutations, and decidable finite comparisons. Its statement uses no problem-specific upstream declaration. Source correspondence rests on the fixed paper and the cited standard Boolean dimension terminology.",
+        "domains": "Natural numbers index bounds, thresholds, and family sizes. A positive natural ground-set size indexes a finite type. Each local domain is a subset of that type, and whole-set permutations restrict to total orders on those domains.",
+        "evidence": {
+          "audit_sha256": "9ffaacf3840ca4c5270517d8f0f1ddeda6ebc78851621a0253fe15e06e7365b2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "15f48d540be9db5b53ec509db6dd75aae28169ffe2b5909dcc0371cee97c122a"
+        },
+        "nonvacuity": "Every finite nonempty poset admits a local realizer: take the necessary one- and two-element induced extensions with both orders on incomparable pairs. A finite set of domain and order types has an attained minimum cost after repetitions are removed.",
+        "preparer": "site-publication-5c56c88a4147aefbf3997109f3a7a42d188b1c2e",
+        "reviewer": "site-review-bmt6fWOUnWIuem_kjtvreiwVGxwcp7uWoe53qeOeqTU",
+        "source_sha256": "fc0253149aa62891346551f02d0bc5f9a95a759c4da844992b8112e71c1d6a5b",
+        "target_digest": "cc2b25bf670ddacd940d8505155f99f9f3ca6825255cca66d8474c594459cb57"
+      },
       "source": {
         "authors": [
           "Dominik Dürrschnabel",
@@ -38,7 +62,7 @@
         "revision": "5c56c88a4147aefbf3997109f3a7a42d188b1c2e",
         "sha256": "fc0253149aa62891346551f02d0bc5f9a95a759c4da844992b8112e71c1d6a5b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cc2b25bf670ddacd940d8505155f99f9f3ca6825255cca66d8474c594459cb57"
     }
   }
